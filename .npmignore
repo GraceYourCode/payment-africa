@@ -1,0 +1,13 @@
+src/
+tests/
+examples/
+docs/
+.github/
+*.log
+.env
+.env.local
+tsconfig*.json
+.eslintrc*
+.prettierrc*
+vitest.config.ts
+coverage/

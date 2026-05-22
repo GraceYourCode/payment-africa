@@ -1,0 +1,80 @@
+{
+  "name": "payment-africa",
+  "version": "0.1.0",
+  "description": "A unified payment utility library for African payment providers (Paystack, Flutterwave) with webhook verification, retry queues, and currency conversion.",
+  "keywords": [
+    "paystack",
+    "flutterwave",
+    "payments",
+    "africa",
+    "nigeria",
+    "webhooks",
+    "retry-queue"
+  ],
+  "license": "MIT",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./webhooks": {
+      "types": "./dist/types/webhooks/index.d.ts",
+      "import": "./dist/esm/webhooks/index.js",
+      "require": "./dist/cjs/webhooks/index.js"
+    },
+    "./retry": {
+      "types": "./dist/types/retry/index.d.ts",
+      "import": "./dist/esm/retry/index.js",
+      "require": "./dist/cjs/retry/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "npm run build:cjs && npm run build:esm && npm run build:types",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:types": "tsc -p tsconfig.types.json",
+    "clean": "rm -rf dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run clean && npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "console": "^0.7.2",
+    "undici": "^6.19.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.41",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "@vitest/coverage-v8": "^1.6.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.0",
+    "typescript": "^6.0.3",
+    "vitest": "^1.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GraceYourCode/payment-africa.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
